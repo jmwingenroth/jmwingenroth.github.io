@@ -55,6 +55,21 @@
     \end{minipage}
     \par\vspace{18pt}
 }
+% Breakable section block (content may continue onto the next page)
+\newcommand{\sectionBlockBreakable}[2]{%
+    \needspace{4\baselineskip}%
+    \noindent\smash{\begin{minipage}[t]{2.7cm}
+    \raggedright
+    #1
+    \end{minipage}}%
+    \par\vspace{-\baselineskip}%
+    \begin{list}{}{\leftmargin=\dimexpr\textwidth-13.85cm\relax\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}
+    \item\relax
+    \raggedright
+    #2
+    \end{list}
+    \par\vspace{18pt}
+}
 % Section title
 \titleformat{\section}{
   \setstretch{1.0}
