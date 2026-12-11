@@ -58,17 +58,18 @@
 % Breakable section block (content may continue onto the next page)
 \newcommand{\sectionBlockBreakable}[2]{%
     \needspace{4\baselineskip}%
-    \noindent\smash{\begin{minipage}[t]{2.7cm}
-    \raggedright
-    #1
-    \end{minipage}}%
-    \par\vspace{-\baselineskip}%
-    \begin{list}{}{\leftmargin=\dimexpr\textwidth-13.85cm\relax\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}
-    \item\relax
+    \begin{list}{}{%
+      \leftmargin=\dimexpr\textwidth-13.85cm+5.45pt\relax% 5.45pt matches the text indent inside \sectionBlock
+      \labelwidth=\leftmargin \labelsep=0pt \rightmargin=0pt
+      \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=0pt
+      \renewcommand{\makelabel}[1]{##1\hfil}}
+    \item[{\smash{\begin{minipage}[t]{2.7cm}\raggedright #1\end{minipage}}}]
+    \renewcommand{\owListStart}{\begin{itemize}[left=0pt, itemsep=3pt, topsep=0pt, partopsep=0pt]}%
+    \renewcommand{\owListEnd}{\end{itemize}}%
     \raggedright
     #2
     \end{list}
-    \par\vspace{18pt}
+    \par\vspace{16.1pt}% matches the gap after a \sectionBlock
 }
 % Section title
 \titleformat{\section}{
